@@ -24,13 +24,10 @@
                         <span class="text-uppercase small fw-semibold text-success">Quiénes somos</span>
                         <h2 class="h3 fw-bold mt-1 mb-3">Comprometidos con una gestión clara y trazable</h2>
                         <p class="text-secondary mb-3">
-                            Texto provisional sobre el origen y propósito de CicloDEC: cómo nació la operación para conectar
-                            hogares, comercios y empresas con procesos ordenados de recolección, clasificación, transporte y
-                            procesamiento.
+En CicloDEC nacimos con el propósito de conectar a hogares, comercios y empresas con un proceso ordenado de recolección, clasificación, transporte y procesamiento de materiales reciclables.
                         </p>
                         <p class="text-secondary mb-0">
-                            Segundo párrafo provisional sobre el impacto ambiental, la transparencia en el pesaje de
-                            materiales y el compromiso con clientes y aliados locales.
+Trabajamos con pesaje transparente en cada entrega y seguimiento detallado por operación, asegurando que cada lote recuperado genere un impacto ambiental real junto a nuestros clientes y aliados locales.
                         </p>
                     </div>
                     <div class="col-lg-6">
@@ -50,9 +47,7 @@
                             <span class="badge text-bg-success rounded-pill px-3 py-1 mb-3">Misión</span>
                             <h2 class="h4 fw-bold mb-3">Nuestro propósito diario</h2>
                             <p class="text-secondary mb-0">
-                                Texto provisional de misión: brindar soluciones eficientes y confiables de recolección,
-                                clasificación y gestión integral de materiales reciclables, facilitando la participación
-                                activa de hogares, comercios e instituciones.
+Brindar soluciones eficientes y confiables de recolección, clasificación y gestión integral de materiales reciclables, facilitando la participación activa de hogares, comercios e instituciones en la economía circular.
                             </p>
                         </div>
                     </div>
@@ -64,9 +59,7 @@
                             <span class="badge text-bg-light border text-success rounded-pill px-3 py-1 mb-3">Visión</span>
                             <h2 class="h4 fw-bold mb-3">Hacia dónde vamos</h2>
                             <p class="text-secondary mb-0">
-                                Texto provisional de visión: consolidarnos como un referente regional en economía circular y
-                                recuperación de residuos, destacando por nuestra trazabilidad operativa, calidad de servicio
-                                e impacto sostenible.
+Consolidarnos como un referente regional en recuperación de residuos y economía circular, destacando por nuestra trazabilidad operativa, calidad de servicio e impacto sostenible.
                             </p>
                         </div>
                     </div>
@@ -86,8 +79,7 @@
                             <div class="card-body">
                                 <h3 class="h5 fw-bold mb-2">Trazabilidad y orden</h3>
                                 <p class="text-secondary small mb-0">
-                                    Texto provisional: control claro por operación, material clasificado y registro
-                                    transparente de cantidades gestionadas.
+Control claro por operación, clasificación por categoría y registro transparente de los kilogramos gestionados en cada recolección.
                                 </p>
                             </div>
                         </div>
@@ -98,8 +90,7 @@
                             <div class="card-body">
                                 <h3 class="h5 fw-bold mb-2">Responsabilidad ambiental</h3>
                                 <p class="text-secondary small mb-0">
-                                    Texto provisional: reducción de desechos en vertederos mediante la reincorporación
-                                    efectiva de materiales a cadenas productivas.
+Reducción real de desechos en vertederos mediante la reincorporación efectiva de materiales recuperables a cadenas productivas.
                                 </p>
                             </div>
                         </div>
@@ -110,8 +101,7 @@
                             <div class="card-body">
                                 <h3 class="h5 fw-bold mb-2">Puntualidad y cercanía</h3>
                                 <p class="text-secondary small mb-0">
-                                    Texto provisional: atención adaptada a los horarios y volúmenes de cada cliente
-                                    residencial, comercial o empresarial.
+Atención flexible y rutas organizadas que se adaptan a los horarios y volúmenes de cada cliente residencial, comercial o empresarial.
                                 </p>
                             </div>
                         </div>

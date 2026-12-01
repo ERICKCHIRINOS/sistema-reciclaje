@@ -21,7 +21,7 @@
                 {{-- Foto 1 --}}
                 <div class="col">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
-                        <img src="{{ asset('image-1-landing.avif') }}"
+                        <img src="{{ asset('imagenesgaleria/image-1-landing.avif') }}"
                              class="card-img-top object-fit-cover"
                              style="height: 240px;"
                              alt="Jornada de recolección de materiales reciclables">
@@ -29,7 +29,7 @@
                             <span class="badge text-bg-light border text-success mb-2">Recolección</span>
                             <h2 class="h5 fw-bold mb-2">Retiro programado en ruta</h2>
                             <p class="text-secondary small mb-0">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Recolección ordenada en puntos residenciales y comerciales.
+                                Compactamos el cartón y otros materiales recuperados en pacas ordenadas para optimizar el almacenamiento y facilitar su reincorporación a la cadena industrial.
                             </p>
                         </div>
                     </div>
@@ -38,7 +38,7 @@
                 {{-- Foto 2 --}}
                 <div class="col">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
-                        <img src="{{ asset('image-2-landing.avif') }}"
+                        <img src="{{ asset('imagenesgaleria/image-2-landing.avif') }}"
                              class="card-img-top object-fit-cover"
                              style="height: 240px;"
                              alt="Clasificación de materiales reciclables">
@@ -46,7 +46,7 @@
                             <span class="badge text-bg-light border text-success mb-2">Clasificación</span>
                             <h2 class="h5 fw-bold mb-2">Separación por categoría</h2>
                             <p class="text-secondary small mb-0">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Inspección y clasificación técnica de plásticos, cartón, papel y metales.
+                                Contamos con contenedores identificados para mantener plásticos, papel, cartón, metales y vidrio limpios y clasificados desde el primer punto de acopio.
                             </p>
                         </div>
                     </div>
@@ -55,38 +55,21 @@
                 {{-- Foto 3 --}}
                 <div class="col">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
-                        <img src="{{ asset('image-3-landing.avif') }}"
-                             class="card-img-top object-fit-cover"
-                             style="height: 240px;"
-                             alt="Gestión integral y transporte de reciclaje">
+                        <img src="{{ asset('imagenesgaleria/imagen 4.jpg') }}"
+                            class="card-img-top object-fit-cover"
+                            style="height: 240px;"
+                            alt="Gestión integral y transporte de reciclaje">
                         <div class="card-body p-4">
                             <span class="badge text-bg-light border text-success mb-2">Gestión integral</span>
                             <h2 class="h5 fw-bold mb-2">Acondicionamiento y traslado</h2>
                             <p class="text-secondary small mb-0">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Preparación de lotes recuperados para su reincorporación industrial.
+                            Cada kilogramo reciclado reduce los residuos en vertederos y transforma los materiales recuperados en impacto positivo para nuestras comunidades.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                {{-- Espacios provisionales para futuras fotografías reales --}}
-                @for ($i = 4; $i <= 6; $i++)
-                    <div class="col">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
-                            <div class="bg-secondary-subtle d-flex align-items-center justify-content-center text-secondary small px-3 text-center"
-                                 style="height: 240px;">
-                                Espacio para fotografía #{{ $i }} (public/galeria-{{ $i }}.jpg)
-                            </div>
-                            <div class="card-body p-4">
-                                <span class="badge text-bg-light border text-dark mb-2">Etapa operativa</span>
-                                <h2 class="h5 fw-bold mb-2">Título de evidencia #{{ $i }}</h2>
-                                <p class="text-secondary small mb-0">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descripción breve de la actividad registrada.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                @endfor
+
             </div>
 
             {{-- Llamado a la acción --}}

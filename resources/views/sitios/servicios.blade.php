@@ -26,8 +26,7 @@
                                 Operación</span>
                             <h2 class="h4 fw-bold mb-2">Recolección</h2>
                             <p class="text-secondary small mb-4 flex-grow-1">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Retiro programado o puntual de
-                                materiales reciclables en la ubicación del cliente.
+                                Retiro programado o puntual de materiales reciclables directamente en tu vivienda, comercio o empresa, adaptándonos a tus horarios y volúmenes de entrega.
                             </p>
                             <a href="{{ route('sitios.paquetes.index') }}"
                                 class="text-success fw-semibold small text-decoration-none">
@@ -45,8 +44,7 @@
                                 Operación</span>
                             <h2 class="h4 fw-bold mb-2">Clasificación</h2>
                             <p class="text-secondary small mb-4 flex-grow-1">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Separación y categorización de
-                                materiales reciclables según su tipo y estado.
+Separación y categorización técnica de plástico, papel, cartón, metales y vidrio según su tipo y limpieza para maximizar su aprovechamiento y valor.
                             </p>
                             <a href="{{ route('sitios.materiales') }}"
                                 class="text-success fw-semibold small text-decoration-none">
@@ -64,8 +62,7 @@
                                 Operación</span>
                             <h2 class="h4 fw-bold mb-2">Transporte</h2>
                             <p class="text-secondary small mb-4 flex-grow-1">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Traslado seguro y coordinado de los
-                                lotes de materiales desde el punto de origen.
+Traslado seguro y coordinado de los lotes de materiales desde el punto de origen hasta nuestro centro de acopio mediante camiones y vehículos equipados.
                             </p>
                             <button type="button"
                                 class="btn btn-link text-success fw-semibold small text-decoration-none p-0 text-start"
@@ -84,8 +81,7 @@
                                 Operación</span>
                             <h2 class="h4 fw-bold mb-2">Procesamiento</h2>
                             <p class="text-secondary small mb-4 flex-grow-1">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Acondicionamiento y preparación
-                                técnica de los materiales recuperados.
+Pesaje en básculas industriales, compactación, trituración y acondicionamiento de los materiales recuperados para su reincorporación a la cadena industrial.
                             </p>
                             <a href="{{ route('sitios.materiales') }}"
                                 class="text-success fw-semibold small text-decoration-none">
@@ -103,8 +99,7 @@
                                 completa</span>
                             <h2 class="h4 fw-bold mb-2">Gestión integral</h2>
                             <p class="text-secondary small mb-4 flex-grow-1">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cobertura completa de recolección,
-                                clasificación, transporte y procesamiento de materiales.
+Solución completa de inicio a fin que combina recolección, clasificación, transporte, procesamiento y seguimiento detallado de cada operación y kilogramo gestionado.
                             </p>
                             <button type="button"
                                 class="btn btn-link text-success fw-semibold small text-decoration-none p-0 text-start"

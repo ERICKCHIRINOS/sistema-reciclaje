@@ -94,54 +94,31 @@
                                 <th class="text-end pe-4">Precio de referencia</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            {{-- Descomentar cuando se reciba la colección $materiales (filtrada por estado = true) desde la BD:
-                            @forelse ($materiales as $material)
-                                <tr>
-                                    <td class="ps-4 fw-semibold">{{ $material->nombre }}</td>
-                                    <td>
-                                        <span class="badge text-bg-light border text-dark">
-                                            {{ $material->categoria }}
-                                        </span>
-                                    </td>
-                                    <td class="text-secondary small">{{ $material->descripcion }}</td>
-                                    <td class="text-capitalize">{{ $material->unidad_medida }}</td>
-                                    <td class="text-end pe-4 fw-bold text-success">
-                                        L {{ number_format($material->precio_referencia, 2) }}
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="text-center text-secondary py-4">
-                                        No hay materiales disponibles en este momento.
-                                    </td>
-                                </tr>
-                            @endforelse
-                            --}}
 
-                            @for ($i = 1; $i <= 6; $i++)
-                                <tr>
-                                    {{-- Nombre: {{ $material->nombre }} --}}
-                                    <td class="ps-4 fw-semibold">Material de ejemplo #{{ $i }}</td>
+<tbody>
+    @forelse ($materiales as $material)
+        <tr>
+            <td class="ps-4 fw-semibold">{{ $material->nombre }}</td>
+            <td>
+                <span class="badge text-bg-light border text-dark">
+                    {{ $material->categoria }}
+                </span>
+            </td>
+            <td class="text-secondary small">{{ $material->descripcion }}</td>
+            <td class="text-capitalize">{{ $material->unidad_medida }}</td>
+            <td class="text-end pe-4 fw-bold text-success">
+                L {{ number_format($material->precio_referencia, 2) }}
+            </td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="5" class="text-center text-secondary py-4">
+                No hay materiales disponibles en este momento.
+            </td>
+        </tr>
+    @endforelse
+</tbody>
 
-                                    {{-- Categoría: {{ $material->categoria }} --}}
-                                    <td>
-                                        <span class="badge text-bg-light border text-dark">Categoría ejemplo</span>
-                                    </td>
-
-                                    {{-- Descripción: {{ $material->descripcion }} --}}
-                                    <td class="text-secondary small">
-                                        Condiciones básicas de entrega, limpieza y clasificación del material reciclable.
-                                    </td>
-
-                                    {{-- Unidad de medida (kilogramo | unidad | tonelada): {{ $material->unidad_medida }} --}}
-                                    <td class="text-capitalize">kilogramo</td>
-
-                                    {{-- Precio de referencia: L {{ number_format($material->precio_referencia, 2) }} --}}
-                                    <td class="text-end pe-4 fw-bold text-success">L 0.00</td>
-                                </tr>
-                            @endfor
-                        </tbody>
                     </table>
                 </div>
             </div>

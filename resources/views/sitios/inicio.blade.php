@@ -47,7 +47,7 @@
 
                         <div class="carousel-inner">
                             <div class="carousel-item active" data-bs-interval="4000">
-                                <img src="{{ asset('image-1-landing.avif') }}" class="d-block w-100 object-fit-cover"
+                                <img src="{{ asset('imagenesgaleria/image-1-landing.avif') }}" class="d-block w-100 object-fit-cover"
                                     style="height: 420px;" alt="Recolección y gestión integral de reciclaje con CicloDEC">
                                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 p-3">
                                     <h2 class="h5 fw-bold mb-1">Gestión integral de reciclaje</h2>
@@ -60,7 +60,7 @@
                             </div>
 
                             <div class="carousel-item" data-bs-interval="4000">
-                                <img src="{{ asset('image-2-landing.avif') }}" class="d-block w-100 object-fit-cover"
+                                <img src="{{ asset('imagenesgaleria/image-2-landing.avif') }}" class="d-block w-100 object-fit-cover"
                                     style="height: 420px;" alt="Clasificación de materiales reciclables">
                                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 p-3">
                                     <h2 class="h5 fw-bold mb-1">Materiales clasificados con claridad</h2>
@@ -70,7 +70,7 @@
                             </div>
 
                             <div class="carousel-item" data-bs-interval="4000">
-                                <img src="{{ asset('image-3-landing.avif') }}" class="d-block w-100 object-fit-cover"
+                                <img src="{{ asset('imagenesgaleria/image-3-landing.avif') }}" class="d-block w-100 object-fit-cover"
                                     style="height: 420px;" alt="Planes y paquetes comerciales de CicloDEC">
                                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 p-3">
                                     <h2 class="h5 fw-bold mb-1">Soluciones para hogares y empresas</h2>

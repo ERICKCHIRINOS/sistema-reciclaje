@@ -1,5 +1,15 @@
 <nav id="barraNavegacionPublicaCicloDEC" class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
     <div class="container">
+
+                <span>
+<img src="{{ asset('LOGO CICLODEC/circulito_Transparent.png') }}"
+     alt="Logo de CicloDEC"
+     height="40"
+     style="width: auto;"
+     class="rounded-1 d-inline-block m-1">
+     
+            </span>
+        </a>
         <a class="navbar-brand fw-bold text-success fs-4" href="{{ route('sitios.inicio') }}">
             CicloDEC
         </a>
