@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom border-secondary-subtle py-3">
     <div class="container">
-        <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="#hero">
+        <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="{{ route('sitios.inicio') }}">
             <i class="bi bi-recycle text-success fs-4"></i>
             <span>
 <img src="{{ asset('logohorizontal.png') }}"
