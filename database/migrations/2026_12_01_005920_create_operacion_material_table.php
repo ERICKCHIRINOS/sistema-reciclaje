@@ -6,20 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
+   public function up(): void
     {
         Schema::create('operacion_material', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('operacion_id')
+                  ->constrained('operaciones')
+                  ->cascadeOnDelete();
+            $table->foreignId('material_id')
+                  ->constrained('materiales')
+                  ->restrictOnDelete();
+            $table->decimal('cantidad_kg', 10, 2);
+            $table->decimal('precio_unitario', 10, 2);
+            $table->decimal('subtotal', 10, 2);
+            $table->unique(['operacion_id', 'material_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('operacion_material');

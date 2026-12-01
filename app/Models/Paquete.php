@@ -7,6 +7,35 @@ use Illuminate\Database\Eloquent\Model;
 
 class Paquete extends Model
 {
-    /** @use HasFactory<\Database\Factories\PaqueteFactory> */
     use HasFactory;
+
+    protected $table = 'paquetes';
+
+    protected $fillable = [
+        'nombre',
+        'descripcion',
+        'precio',
+        'duracion',
+        'estado',
+    ];
+
+    protected $casts = [
+        'precio' => 'decimal:2',
+        'estado' => 'boolean',
+    ];
+
+    public function materiales()
+    {
+        return $this->belongsToMany(
+            Material::class,
+            'paquete_material',
+            'paquete_id',
+            'material_id'
+        );
+    }
+
+    public function operaciones()
+    {
+        return $this->hasMany(Operacion::class, 'paquete_id');
+    }
 }
