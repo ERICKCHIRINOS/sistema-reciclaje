@@ -21,7 +21,7 @@
                     <a class="nav-link" href="{{ Route::has('dashboard') ? route('dashboard') : '#dashboard' }}">Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fw-semibold text-primary" href="{{ Route::has('empleados.index') ? route('empleados.index') : '#empleados' }}">Empleados</a>
+                    <a class="nav-link" href="{{ Route::has('empleados.index') ? route('empleados.index') : '#empleados' }}">Empleados</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ Route::has('clientes.index') ? route('clientes.index') : '#clientes' }}">Clientes</a>

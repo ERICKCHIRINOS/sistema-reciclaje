@@ -7,22 +7,38 @@ use App\Models\Paquete;
 
 class LandingController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function materiales()
     {
-        $materiales_activos = Material::where('estado', true)
+        $materiales = Material::where('estado', true)
             ->orderBy('categoria', 'asc')
             ->orderBy('precio_referencia', 'desc')
             ->get();
 
-        $paquetes_activos = Paquete::with(['materiales' => function ($query) {$query->where('estado', true);
+        return view('sitios.materiales', compact('materiales'));
+    }
+
+    public function paquetes()
+    {
+        $paquetes = Paquete::with(['materiales' => function ($query) {
+                $query->where('estado', true);
             }])
             ->where('estado', true)
             ->orderBy('precio', 'asc')
             ->get();
 
-        return view('landing', compact('materiales_activos', 'paquetes_activos'));
+        return view('sitios.paquetes.index', compact('paquetes'));
+    }
+
+    public function detallePaquete(Paquete $paquete)
+    {
+        if (!$paquete->estado) {
+            abort(404);
+        }
+
+        $paquete->load(['materiales' => function ($query) {
+            $query->where('estado', true);
+        }]);
+
+        return view('sitios.paquetes.detalle', compact('paquete'));
     }
 }

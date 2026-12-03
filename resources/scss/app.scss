@@ -8,6 +8,17 @@ $card-bg: #FFFFFF;
 $border-color: #DCE5DF;
 $border-radius: 0.65rem;
 
+$font-family-sans-serif: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+
+body {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.015em;
+}
+
+h1, h2, h3, .display-5, .display-6 {
+    letter-spacing: -0.03em;
+}
+
 @import "bootstrap/scss/bootstrap";
 
 body {
