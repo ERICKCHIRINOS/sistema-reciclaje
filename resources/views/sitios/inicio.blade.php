@@ -26,7 +26,7 @@
                             Solicitar recolección
                         </button>
                         <a href="{{ route('sitios.paquetes.index') }}"
-                           class="btn btn-outline-success btn-lg rounded-pill px-4 fw-semibold">
+                        class="btn btn-outline-success btn-lg rounded-pill px-4 fw-semibold">
                             Ver paquetes
                         </a>
                     </div>

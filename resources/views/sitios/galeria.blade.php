@@ -22,9 +22,9 @@
                 <div class="col">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
                         <img src="{{ asset('imagenesgaleria/image-1-landing.avif') }}"
-                             class="card-img-top object-fit-cover"
-                             style="height: 240px;"
-                             alt="Jornada de recolección de materiales reciclables">
+                            class="card-img-top object-fit-cover"
+                            style="height: 240px;"
+                            alt="Jornada de recolección de materiales reciclables">
                         <div class="card-body p-4">
                             <span class="badge text-bg-light border text-success mb-2">Recolección</span>
                             <h2 class="h5 fw-bold mb-2">Retiro programado en ruta</h2>
@@ -39,9 +39,9 @@
                 <div class="col">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
                         <img src="{{ asset('imagenesgaleria/image-2-landing.avif') }}"
-                             class="card-img-top object-fit-cover"
-                             style="height: 240px;"
-                             alt="Clasificación de materiales reciclables">
+                            class="card-img-top object-fit-cover"
+                            style="height: 240px;"
+                            alt="Clasificación de materiales reciclables">
                         <div class="card-body p-4">
                             <span class="badge text-bg-light border text-success mb-2">Clasificación</span>
                             <h2 class="h5 fw-bold mb-2">Separación por categoría</h2>
@@ -88,7 +88,7 @@
                                 Solicitar recolección
                             </button>
                             <a href="{{ route('sitios.paquetes.index') }}"
-                               class="btn btn-outline-success rounded-pill px-4 fw-semibold">
+                            class="btn btn-outline-success rounded-pill px-4 fw-semibold">
                                 Ver paquetes
                             </a>
                         </div>
