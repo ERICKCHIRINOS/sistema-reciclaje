@@ -19,10 +19,9 @@
                         responsable para hogares, comercios y empresas.
                     </p>
                     <div class="d-flex flex-wrap gap-3">
-                        <button type="button" class="btn btn-success btn-lg rounded-pill px-4 fw-semibold"
-                            data-bs-toggle="modal" data-bs-target="#modalSolicitudCicloDEC">
+                        <a href="{{ route('dashboard') }}" class="btn btn-success btn-lg rounded-pill px-4 fw-semibold">
                             Solicitar recolección
-                        </button>
+                        </a>
                         <a href="{{ route('sitios.paquetes.index') }}"
                             class="btn btn-outline-success btn-lg rounded-pill px-4 fw-semibold">
                             Ver paquetes
@@ -49,10 +48,9 @@
                                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 p-3">
                                     <h2 class="h5 fw-bold mb-1">Gestión integral de reciclaje</h2>
                                     <p class="small mb-2">Recolección, clasificación y comercialización responsable.</p>
-                                    <button type="button" class="btn btn-success btn-sm rounded-pill px-3"
-                                        data-bs-toggle="modal" data-bs-target="#modalSolicitudCicloDEC">
+                                    <a href="{{ route('dashboard') }}" class="btn btn-success btn-sm rounded-pill px-3">
                                         Solicitar recolección
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
 
@@ -312,17 +310,12 @@
             <div class="card border-0 shadow-sm rounded-4 bg-light p-4 p-lg-5">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-8">
-                        <h3 class="h3 fw-bold mb-2">¿Listo para programar una operación de reciclaje?</h3>
+                        <h3 class="h3 fw-bold mb-2">¿Quieres encontrar el paquete de reciclaje ideal para ti?</h3>
                         <p class="text-secondary mb-0">
-                            Puedes solicitar materiales individuales, contratar un paquete comercial o combinar ambos
-                            esquemas según tus necesidades.
+                            Contamos con opciones pensadas para hogares, comercios y empresas que facilitan la recolección y gestión de tus materiales según lo que necesites.
                         </p>
                     </div>
                     <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
-                        <button type="button" class="btn btn-success rounded-pill px-4 fw-semibold"
-                            data-bs-toggle="modal" data-bs-target="#modalSolicitudCicloDEC">
-                            Solicitar servicio
-                        </button>
                         <a href="{{ route('sitios.paquetes.index') }}"
                             class="btn btn-outline-secondary rounded-pill px-4">
                             Ver paquetes
@@ -399,10 +392,9 @@
                             Programa una recolección o consulta nuestros paquetes y tarifas actualizadas de materiales.
                         </p>
                         <div class="d-flex flex-wrap justify-content-center gap-2">
-                            <button type="button" class="btn btn-success rounded-pill px-4 fw-semibold"
-                                data-bs-toggle="modal" data-bs-target="#modalSolicitudCicloDEC">
+                            <a href="{{ route('dashboard') }}" class="btn btn-success btn-lg rounded-pill px-4 fw-semibold">
                                 Solicitar recolección
-                            </button>
+                            </a>
                             <a href="{{ route('sitios.materiales') }}"
                                 class="btn btn-outline-success rounded-pill px-4 fw-semibold">
                                 Ver materiales
