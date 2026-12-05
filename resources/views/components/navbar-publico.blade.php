@@ -76,20 +76,15 @@
             <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
                 @guest
                     @if (Route::has('login'))
-                        <a href="{{ route('login') }}" class="btn btn-outline-secondary rounded-pill px-3">
+                        <a href="{{ route('login') }}" class="btn btn-success rounded-pill px-3">
                             Iniciar sesión
                         </a>
                     @endif
                 @else
-                    <a href="{{ route('dashboard') }}" class="btn btn-outline-success rounded-pill px-3">
-                        Mi panel
+                    <a href="{{ route('dashboard') }}" class="btn btn-success rounded-pill px-3">
+                        Cerrar sesión
                     </a>
                 @endguest
-
-                <button type="button" class="btn btn-success rounded-pill px-4 fw-semibold" data-bs-toggle="modal"
-                    data-bs-target="#modalSolicitudCicloDEC">
-                    Solicitar recolección
-                </button>
             </div>
         </div>
     </div>

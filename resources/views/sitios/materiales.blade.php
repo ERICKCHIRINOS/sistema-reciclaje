@@ -75,12 +75,9 @@
                             Valores sujetos a verificación de limpieza, clasificación y pesaje en recepción.
                         </p>
                     </div>
-                    <button type="button"
-                            class="btn btn-success rounded-pill px-4 fw-semibold"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modalSolicitudCicloDEC">
-                        Solicitar recolección
-                    </button>
+                    <a href="{{ route('dashboard') }}" class="btn btn-success btn-lg rounded-pill px-4 fw-semibold">
+                            Solicitar recolección
+                    </a>
                 </div>
 
                 <div class="table-responsive">

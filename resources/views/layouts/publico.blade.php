@@ -37,11 +37,6 @@
                         Gestión integral de materiales reciclables: recolección, clasificación, almacenamiento,
                         procesamiento y comercialización responsable para hogares, comercios e instituciones.
                     </p>
-                    <button id="botonPieSolicitudCicloDEC" type="button"
-                        class="btn btn-success btn-sm rounded-pill px-4 fw-semibold" data-bs-toggle="modal"
-                        data-bs-target="#modalSolicitudCicloDEC">
-                        Solicitar recolección
-                    </button>
                 </div>
 
                 <div id="bloqueEnlacesPieCicloDEC" class="col-6 col-lg-3">
