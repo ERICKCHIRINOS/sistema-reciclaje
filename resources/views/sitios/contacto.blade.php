@@ -51,11 +51,11 @@
                                 <div class="small fw-semibold text-dark mb-2">Redes sociales</div>
                                 <div class="d-flex flex-wrap gap-2">
                                     <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-                                       class="btn btn-outline-dark btn-sm rounded-pill px-3">Facebook</a>
+                                    class="btn btn-outline-dark btn-sm rounded-pill px-3">Facebook</a>
                                     <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-                                       class="btn btn-outline-dark btn-sm rounded-pill px-3">Instagram</a>
+                                    class="btn btn-outline-dark btn-sm rounded-pill px-3">Instagram</a>
                                     <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer"
-                                       class="btn btn-outline-success btn-sm rounded-pill px-3">WhatsApp</a>
+                                    class="btn btn-outline-success btn-sm rounded-pill px-3">WhatsApp</a>
                                 </div>
                             </div>
                         </div>

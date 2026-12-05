@@ -62,7 +62,7 @@
                             <p class="text-secondary small mb-0">No hay materiales asociados aún.</p>
                         @endforelse
                     </div>
-                   
+                
                 </div>
 
                 <div class="col-lg-5">

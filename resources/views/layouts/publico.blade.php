@@ -49,16 +49,16 @@
                     <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
                         <li><a href="{{ route('sitios.inicio') }}"
                                 class="text-secondary text-decoration-none">Inicio</a></li>
-                        <li><a href="{{ route('sitios.nosotros') }}"
+                        <li><a href="{{ route('sitios.inicio') }}#nosotros"
                                 class="text-secondary text-decoration-none">Nosotros</a></li>
-                        <li><a href="{{ route('sitios.servicios') }}"
+                        <li><a href="{{ route('sitios.inicio') }}#servicios"
                                 class="text-secondary text-decoration-none">Servicios</a></li>
+                        <li><a href="{{ route('sitios.inicio') }}#galeria"
+                                class="text-secondary text-decoration-none">Galería</a></li>
                         <li><a href="{{ route('sitios.materiales') }}"
                                 class="text-secondary text-decoration-none">Materiales</a></li>
                         <li><a href="{{ route('sitios.paquetes.index') }}"
                                 class="text-secondary text-decoration-none">Paquetes</a></li>
-                        <li><a href="{{ route('sitios.galeria') }}"
-                                class="text-secondary text-decoration-none">Galería</a></li>
                         <li><a href="{{ route('sitios.contacto') }}"
                                 class="text-secondary text-decoration-none">Contacto</a></li>
                     </ul>
