@@ -25,3 +25,12 @@ body {
     background-color: $body-bg;
     color: $body-color;
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id],
+header[id] {
+    scroll-margin-top: 85px;
+}
