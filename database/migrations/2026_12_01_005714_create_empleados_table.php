@@ -11,9 +11,9 @@ return new class extends Migration
         Schema::create('empleados', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')
-                  ->unique()
-                  ->constrained('users')
-                  ->cascadeOnDelete();
+                ->unique()
+                ->constrained('users')
+                ->cascadeOnDelete();
             $table->string('nombre', 150);
             $table->string('identidad', 50)->unique()->nullable();
             $table->string('telefono', 30);
@@ -21,6 +21,7 @@ return new class extends Migration
             $table->date('fecha_contratacion')->nullable();
             $table->boolean('estado')->default(true);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -11,10 +11,10 @@ return new class extends Migration
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')
-                  ->nullable()
-                  ->unique()
-                  ->constrained('users')
-                  ->nullOnDelete();
+                ->nullable()
+                ->unique()
+                ->constrained('users')
+                ->nullOnDelete();
             $table->string('nombre', 150);
             $table->string('tipo_cliente', 50); //Persona o Empresa
             $table->string('identidad', 50)->nullable();
@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('nombre_empresa', 150)->nullable();
             $table->boolean('estado')->default(true);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

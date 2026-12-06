@@ -6,21 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-     public function up(): void
+    public function up(): void
     {
         Schema::create('operaciones', function (Blueprint $table) {
             $table->id();
             $table->foreignId('cliente_id')
-                  ->constrained('clientes')
-                  ->restrictOnDelete();
+                ->constrained('clientes')
+                ->restrictOnDelete();
             $table->foreignId('paquete_id')
-                  ->nullable()
-                  ->constrained('paquetes')
-                  ->nullOnDelete();
+                ->nullable()
+                ->constrained('paquetes')
+                ->nullOnDelete();
             $table->foreignId('empleado_id')
-                  ->nullable()
-                  ->constrained('empleados')
-                  ->nullOnDelete();
+                ->nullable()
+                ->constrained('empleados')
+                ->nullOnDelete();
             $table->string('numero_operacion', 100)->unique();
             $table->date('fecha_solicitud');
             $table->date('fecha_recoleccion')->nullable();
@@ -31,6 +31,7 @@ return new class extends Migration
             $table->string('estado', 50)->default('Pendiente'); //Pendiente, Programada, En proceso, Finalizada, Cancelada
             $table->text('observaciones')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
