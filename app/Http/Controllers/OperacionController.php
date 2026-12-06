@@ -12,15 +12,11 @@ use Illuminate\Support\Facades\DB;
 
 class OperacionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $user = Auth::user();
         $query = Operacion::with(['cliente', 'paquete', 'empleado', 'materiales', 'pagos']);
 
-        //Aislamiento estricto: el cliente solo ve sus propias operaciones
         if ($user->esCliente()) {
             $cliente_id = optional($user->cliente)->id;
             $query->where('cliente_id', $cliente_id ?? 0);
@@ -28,22 +24,18 @@ class OperacionController extends Controller
             $query->where('cliente_id', $request->cliente_id);
         }
 
-        //Filtro con whereDate()
         if ($request->filled('fecha_exacta')) {
             $query->whereDate('fecha_solicitud', $request->fecha_exacta);
         }
 
-        //Filtro con whereBetween()
         if ($request->filled('fecha_inicio') && $request->filled('fecha_fin')) {
             $query->whereBetween('fecha_solicitud', [$request->fecha_inicio, $request->fecha_fin]);
         }
 
-        //Filtro con whereIn()
         if ($request->filled('estados') && is_array($request->estados)) {
             $query->whereIn('estado', $request->estados);
         }
 
-        //Filtro con whereNotIn() para excluir canceladas
         if ($request->boolean('excluir_canceladas')) {
             $query->whereNotIn('estado', ['Cancelada']);
         }
@@ -58,7 +50,7 @@ class OperacionController extends Controller
         $paquetes_disponibles = Paquete::where('estado', true)->orderBy('nombre', 'asc')->get();
         $materiales_disponibles = Material::where('estado', true)->orderBy('nombre', 'asc')->get();
 
-        return view('operaciones.index', compact(
+        return view('cruds.operaciones.index', compact(
             'operaciones',
             'operaciones_count',
             'operaciones_not_in_count',
@@ -68,17 +60,11 @@ class OperacionController extends Controller
         ));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return redirect()->route('operaciones.index');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $user = Auth::user();
@@ -116,7 +102,6 @@ class OperacionController extends Controller
             'materiales.*.cantidad_kg.min' => 'La cantidad en kilogramos debe ser mayor a 0.',
         ]);
 
-        //Regla de negocio: si es personal interno, exigir paquete o al menos un material
         if (!$es_cliente && empty($validated['paquete_id']) && empty($validated['materiales'])) {
             return back()
                 ->withErrors(['paquete_id' => 'Debe seleccionar un paquete comercial o agregar al menos un material.'])
@@ -177,9 +162,6 @@ class OperacionController extends Controller
             ->with('status', 'Operación de reciclaje registrada correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Operacion $operacion)
     {
         $user = Auth::user();
@@ -189,20 +171,14 @@ class OperacionController extends Controller
 
         $operacion->load(['cliente', 'paquete', 'empleado', 'materiales', 'pagos']);
 
-        return view('operaciones.show', compact('operacion'));
+        return view('cruds.operaciones.show', compact('operacion'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Operacion $operacion)
     {
         return redirect()->route('operaciones.index');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Operacion $operacion)
     {
         $user = Auth::user();
@@ -290,9 +266,6 @@ class OperacionController extends Controller
             ->with('status', 'Operación actualizada correctamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Operacion $operacion)
     {
         $user = Auth::user();

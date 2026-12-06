@@ -14,6 +14,16 @@ class PagoController extends Controller
      */
     public function index(Request $request)
     {
+        $user = Auth::user();
+        $query = Pago::with(['operacion.cliente', 'usuario']);
+
+        if ($user->esCliente()) {
+            $cliente_id = optional($user->cliente)->id ?? 0;
+            $query->whereHas('operacion', function ($q) use ($cliente_id) {
+                $q->where('cliente_id', $cliente_id);
+            });
+        }
+
         $query = Pago::with(['operacion.cliente', 'usuario']);
 
         if ($request->filled('operacion_id')) {
@@ -37,7 +47,7 @@ class PagoController extends Controller
             ->orderBy('fecha_solicitud', 'desc')
             ->get();
 
-        return view('pagos.index', compact(
+        return view('cruds.pagos.index', compact(
             'pagos',
             'pagos_count',
             'pagos_sum',

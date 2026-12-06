@@ -2,6 +2,15 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmpleadoController;
+use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\EquipoController;
+use App\Http\Controllers\PaqueteController;
+use App\Http\Controllers\OperacionController;
+use App\Http\Controllers\PagoController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -27,9 +36,18 @@ Route::name('sitios.')->group(function () {
     Route::get('/paquetes/detalle/{paquete}', [LandingController::class, 'detallePaquete'])->name('paquetes.detalle');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// === PANEL INTERNO (CRUDS Y DASHBOARD) ===
+Route::prefix('panel')->middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('empleados', EmpleadoController::class);
+    Route::resource('clientes', ClienteController::class);
+    Route::resource('materiales', MaterialController::class)->parameters(['materiales' => 'material']);
+    Route::resource('equipos', EquipoController::class);
+    Route::resource('paquetes', PaqueteController::class);
+    Route::resource('operaciones', OperacionController::class)->parameters(['operaciones' => 'operacion']);
+    Route::resource('pagos', PagoController::class);
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

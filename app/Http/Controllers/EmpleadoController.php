@@ -21,7 +21,7 @@ class EmpleadoController extends Controller
         if ($request->filled('buscar')) {
             $buscar =$request->buscar;
             $query->where(function ($q) use ($buscar) {
-                $q->where('nombre', 'like', "\%{$buscar}%")
+                $q->where('nombre', 'like', "%{$buscar}%")
                 ->orWhere('identidad', 'like', "%{$buscar}%")
                 ->orWhere('cargo', 'like', "%{$buscar}%");
             });
@@ -34,7 +34,7 @@ class EmpleadoController extends Controller
         $empleados =$query->orderBy('created_at', 'desc')->get();
         $empleados_count =$empleados->count();
 
-        return view('empleados.index', compact('empleados', 'empleados_count'));
+        return view('cruds.empleados.index', compact('empleados', 'empleados_count'));
     }
 
     /**
@@ -54,7 +54,7 @@ class EmpleadoController extends Controller
             'nombre' => 'required|string|min:3|max:150',
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|max:100|confirmed',
-            'identidad' => 'nullable|string|min:8|max:50|unique:empleados,identidad',
+            'identidad' => 'nullable|string|min:13|max:50|unique:empleados,identidad',
             'telefono' => 'required|string|min:8|max:30',
             'cargo' => 'required|string|min:3|max:100',
             'fecha_contratacion' => 'nullable|date|before_or_equal:today',
@@ -110,7 +110,7 @@ class EmpleadoController extends Controller
     {
         $empleado->load(['user', 'operaciones.cliente']);
 
-        return view('empleados.show', compact('empleado'));
+        return view('cruds.empleados.show', compact('empleado'));
     }
 
     /**
@@ -124,13 +124,13 @@ class EmpleadoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Empleado$empleado)
+    public function update(Request $request, Empleado $empleado)
     {
         $validated =$request->validate([
             'nombre' => 'required|string|min:3|max:150',
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($empleado->user_id)],
             'password' => 'nullable|string|min:8|max:100|confirmed',
-            'identidad' => ['nullable', 'string', 'min:8', 'max:50', Rule::unique('empleados', 'identidad')->ignore($empleado->id)],
+            'identidad' => ['nullable', 'string', 'min:13', 'max:50', Rule::unique('empleados', 'identidad')->ignore($empleado->id)],
             'telefono' => 'required|string|min:8|max:30',
             'cargo' => 'required|string|min:3|max:100',
             'fecha_contratacion' => 'nullable|date|before_or_equal:today',

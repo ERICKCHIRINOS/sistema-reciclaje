@@ -16,7 +16,7 @@ class PaqueteController extends Controller
         $query = Paquete::with('materiales');
 
         if ($request->filled('buscar')) {
-            $query->where('nombre', 'like', '\%' .$request->buscar . '%');
+            $query->where('nombre', 'like', '%' . $request->buscar . '%');
         }
 
         if ($request->filled('estado')) {
@@ -25,7 +25,7 @@ class PaqueteController extends Controller
 
         $paquetes = $query->orderBy('precio', 'asc')->get();$paquetes_count = $paquetes->count();$materiales_disponibles = Material::where('estado', true)->orderBy('nombre', 'asc')->get();
 
-        return view('paquetes.index', compact(
+        return view('cruds.paquetes.index', compact(
             'paquetes',
             'paquetes_count',
             'materiales_disponibles'
@@ -100,7 +100,7 @@ class PaqueteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Paquete$paquete)
+    public function update(Request $request, Paquete $paquete)
     {
         $validated =$request->validate([
             'nombre' => 'required|string|min:3|max:150',

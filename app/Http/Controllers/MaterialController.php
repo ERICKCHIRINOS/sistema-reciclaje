@@ -15,7 +15,7 @@ class MaterialController extends Controller
         $query = Material::query();
 
         if ($request->filled('buscar')) {
-            $query->where('nombre', 'like', '\%' .$request->buscar . '%');
+            $query->where('nombre', 'like', '%' . $request->buscar . '%');
         }
 
         if ($request->filled('categoria')) {
@@ -32,7 +32,7 @@ class MaterialController extends Controller
 
         $materiales =$query->orderBy('precio_referencia', $orden_precio)->get();$materiales_count = $materiales->count();$materiales_activos_count = Material::where('estado', true)->count();
 
-        return view('materiales.index', compact(
+        return view('cruds.materiales.index', compact(
             'materiales',
             'materiales_count',
             'materiales_activos_count'
@@ -99,7 +99,7 @@ class MaterialController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Material$material)
+    public function update(Request $request, Material $material)
     {
         $validated =$request->validate([
             'nombre' => 'required|string|min:2|max:150',
