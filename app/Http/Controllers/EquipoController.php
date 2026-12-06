@@ -18,7 +18,7 @@ class EquipoController extends Controller
         if ($request->filled('buscar')) {
             $buscar =$request->buscar;
             $query->where(function ($q) use ($buscar) {
-                $q->where('nombre', 'like', "\%{$buscar}%")
+                $q->where('nombre', 'like', "%{$buscar}%")
                 ->orWhere('codigo', 'like', "%{$buscar}%");
             });
         }
@@ -36,7 +36,7 @@ class EquipoController extends Controller
             ->count();
         $equipos_fuera_servicio_count = Equipo::where('estado', 'Fuera de servicio')->count();
 
-        return view('equipos.index', compact(
+        return view('cruds.equipos.index', compact(
             'equipos',
             'equipos_count',
             'equipos_disponibles_count',
@@ -110,7 +110,7 @@ class EquipoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Equipo$equipo)
+    public function update(Request $request, Equipo $equipo)
     {
         $validated =$request->validate([
             'nombre' => 'required|string|min:3|max:150',

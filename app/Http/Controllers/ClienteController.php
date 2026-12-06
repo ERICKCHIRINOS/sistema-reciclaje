@@ -18,9 +18,9 @@ class ClienteController extends Controller
         if ($request->filled('buscar')) {
             $buscar =$request->buscar;
             $query->where(function ($q) use ($buscar) {
-                $q->where('nombre', 'like', "\%{$buscar}%")
-                  ->orWhere('identidad', 'like', "%{$buscar}%")
-                  ->orWhere('nombre_empresa', 'like', "%{$buscar}%");
+                $q->where('nombre', 'like', "%{$buscar}%")
+                ->orWhere('identidad', 'like', "%{$buscar}%")
+                ->orWhere('nombre_empresa', 'like', "%{$buscar}%");
             });
         }
 
@@ -38,7 +38,7 @@ class ClienteController extends Controller
 
         $clientes = $query->orderBy('created_at', 'desc')->get();$clientes_count = $clientes->count();$clientes_where_has_count = Cliente::whereHas('operaciones')->count();
 
-        return view('clientes.index', compact(
+        return view('cruds.clientes.index', compact(
             'clientes',
             'clientes_count',
             'clientes_where_has_count'
@@ -61,7 +61,7 @@ class ClienteController extends Controller
         $validated =$request->validate([
             'nombre' => 'required|string|min:3|max:150',
             'tipo_cliente' => 'required|in:Persona,Empresa',
-            'identidad' => 'nullable|string|min:8|max:50|unique:clientes,identidad',
+            'identidad' => 'nullable|string|min:13|max:50|unique:clientes,identidad',
             'telefono' => 'required|string|min:8|max:30',
             'correo_electronico' => 'required|email|max:150',
             'direccion' => 'required|string|min:5|max:500',
@@ -100,7 +100,7 @@ class ClienteController extends Controller
         $cliente->load(['operaciones' => function ($query) {$query->with(['paquete', 'pagos'])->orderBy('fecha_solicitud', 'desc');
         }]);
 
-        return view('clientes.show', compact('cliente'));
+        return view('cruds.clientes.show', compact('cliente'));
     }
 
     /**
@@ -114,12 +114,12 @@ class ClienteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Cliente$cliente)
+    public function update(Request $request, Cliente $cliente)
     {
         $validated =$request->validate([
             'nombre' => 'required|string|min:3|max:150',
             'tipo_cliente' => 'required|in:Persona,Empresa',
-            'identidad' => ['nullable', 'string', 'min:8', 'max:50', Rule::unique('clientes', 'identidad')->ignore($cliente->id)],
+            'identidad' => ['nullable', 'string', 'min:13', 'max:50', Rule::unique('clientes', 'identidad')->ignore($cliente->id)],
             'telefono' => 'required|string|min:8|max:30',
             'correo_electronico' => 'required|email|max:150',
             'direccion' => 'required|string|min:5|max:500',
@@ -131,6 +131,7 @@ class ClienteController extends Controller
             'tipo_cliente.required' => 'Debe seleccionar si el cliente es Persona o Empresa.',
             'tipo_cliente.in' => 'El tipo de cliente debe ser Persona o Empresa.',
             'identidad.unique' => 'Ya existe otro cliente con esta identidad.',
+            'identidad.min' => 'La identidad debe tener al menos 13 caracteres.',
             'telefono.required' => 'El teléfono es obligatorio.',
             'correo_electronico.required' => 'El correo electrónico es obligatorio.',
             'correo_electronico.email' => 'Debe ingresar un correo electrónico válido.',

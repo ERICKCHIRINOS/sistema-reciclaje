@@ -16,7 +16,7 @@ class PaqueteController extends Controller
         $query = Paquete::with('materiales');
 
         if ($request->filled('buscar')) {
-            $query->where('nombre', 'like', '\%' .$request->buscar . '%');
+            $query->where('nombre', 'like', '%' . $request->buscar . '%');
         }
 
         if ($request->filled('estado')) {
@@ -25,7 +25,7 @@ class PaqueteController extends Controller
 
         $paquetes = $query->orderBy('precio', 'asc')->get();$paquetes_count = $paquetes->count();$materiales_disponibles = Material::where('estado', true)->orderBy('nombre', 'asc')->get();
 
-        return view('paquetes.index', compact(
+        return view('cruds.paquetes.index', compact(
             'paquetes',
             'paquetes_count',
             'materiales_disponibles'
@@ -64,6 +64,12 @@ class PaqueteController extends Controller
             'materiales.required' => 'Debe asociar al menos un material al paquete.',
             'materiales.min' => 'Debe seleccionar al menos un material.',
             'materiales.*.exists' => 'Uno de los materiales seleccionados no existe.',
+            'descripcion.min' => 'La descripción del paquete debe tener al menos 5 caracteres.',
+            'descripcion.max' => 'La descripción del paquete no puede exceder los 1000 caracteres.',
+            'nombre.min' => 'El nombre del paquete debe tener al menos 3 caracteres.',
+            'nombre.max' => 'El nombre del paquete no puede exceder los 150 caracteres.',
+            'duracion.min' => 'La duración del paquete debe tener al menos 3 caracteres.',
+            'duracion.max' => 'La duración del paquete no puede exceder los 100 caracteres.',
         ]);
 
         $paquete = Paquete::create([
@@ -100,7 +106,7 @@ class PaqueteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Paquete$paquete)
+    public function update(Request $request, Paquete $paquete)
     {
         $validated =$request->validate([
             'nombre' => 'required|string|min:3|max:150',
@@ -113,9 +119,13 @@ class PaqueteController extends Controller
         ], [
             'nombre.required' => 'El nombre del paquete es obligatorio.',
             'descripcion.required' => 'La descripción del paquete es obligatoria.',
+            'descripcion.min' => 'La descripción del paquete debe tener al menos 5 caracteres.',
+            'descripcion.max' => 'La descripción del paquete no puede exceder los 1000 caracteres.',
             'precio.required' => 'El precio del paquete es obligatorio.',
             'precio.min' => 'El precio del paquete debe ser mayor a 0.',
             'duracion.required' => 'La duración del paquete es obligatoria.',
+            'duracion.min' => 'La duración del paquete debe tener al menos 3 caracteres.',
+            'duracion.max' => 'La duración del paquete no puede exceder los 100 caracteres.',
             'materiales.required' => 'Debe asociar al menos un material al paquete.',
             'materiales.*.exists' => 'Uno de los materiales seleccionados no existe.',
         ]);

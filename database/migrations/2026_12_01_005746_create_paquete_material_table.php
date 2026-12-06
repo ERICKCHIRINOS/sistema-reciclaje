@@ -11,11 +11,11 @@ return new class extends Migration
         Schema::create('paquete_material', function (Blueprint $table) {
             $table->id();
             $table->foreignId('paquete_id')
-                  ->constrained('paquetes')
-                  ->cascadeOnDelete();
+                ->constrained('paquetes')
+                ->cascadeOnDelete();
             $table->foreignId('material_id')
-                  ->constrained('materiales')
-                  ->cascadeOnDelete();
+                ->constrained('materiales')
+                ->cascadeOnDelete();
             $table->unique(['paquete_id', 'material_id']);
         });
     }

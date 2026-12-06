@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Operacion extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'operaciones';
 
@@ -34,17 +35,17 @@ class Operacion extends Model
 
     public function cliente()
     {
-        return $this->belongsTo(Cliente::class, 'cliente_id');
+        return $this->belongsTo(Cliente::class, 'cliente_id')->withTrashed();
     }
 
     public function paquete()
     {
-        return $this->belongsTo(Paquete::class, 'paquete_id');
+        return $this->belongsTo(Paquete::class, 'paquete_id')->withTrashed();
     }
 
     public function empleado()
     {
-        return $this->belongsTo(Empleado::class, 'empleado_id');
+        return $this->belongsTo(Empleado::class, 'empleado_id')->withTrashed();
     }
 
     public function pagos()
@@ -62,7 +63,6 @@ class Operacion extends Model
         )->withPivot(['cantidad_kg', 'precio_unitario', 'subtotal']);
     }
 
-    //Métodos de negocio para pagos y vistas
     public function totalPagado(): float
     {
         return (float) $this->pagos()->sum('monto');

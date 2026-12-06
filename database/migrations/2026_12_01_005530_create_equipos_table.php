@@ -19,6 +19,7 @@ return new class extends Migration
             $table->date('fecha_adquisicion')->nullable();
             $table->string('estado', 50)->default('Activo'); //Activo, En mantenimiento, Fuera de servicio
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
