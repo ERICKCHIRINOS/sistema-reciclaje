@@ -52,5 +52,26 @@
                 {{ __('Register') }}
             </button>
         </div>
+
+        <!-- Teléfono -->
+        <div class="mb-3">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input id="telefono" type="text" name="telefono" value="{{ old('telefono') }}"
+                class="form-control @error('telefono') is-invalid @enderror" placeholder="+504 9999-9999" required>
+            @error('telefono')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <!-- Dirección -->
+        <div class="mb-3">
+            <label for="direccion" class="form-label">Dirección</label>
+            <input id="direccion" type="text" name="direccion" value="{{ old('direccion') }}"
+                class="form-control @error('direccion') is-invalid @enderror" placeholder="Colonia, calle y ciudad"
+                required>
+            @error('direccion')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
     </form>
 </x-guest-layout>

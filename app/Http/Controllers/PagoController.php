@@ -22,11 +22,7 @@ class PagoController extends Controller
             $query->whereHas('operacion', function ($q) use ($cliente_id) {
                 $q->where('cliente_id', $cliente_id);
             });
-        }
-
-        $query = Pago::with(['operacion.cliente', 'usuario']);
-
-        if ($request->filled('operacion_id')) {
+        } elseif ($request->filled('operacion_id')) {
             $query->where('operacion_id', $request->operacion_id);
         }
 
@@ -42,10 +38,12 @@ class PagoController extends Controller
         $pagos_count = $pagos->count();
         $pagos_sum = $pagos->sum('monto');
 
-        $operaciones_activas = Operacion::with(['cliente', 'pagos'])
-            ->whereNotIn('estado', ['Cancelada'])
-            ->orderBy('fecha_solicitud', 'desc')
-            ->get();
+        $operaciones_activas = $user->esCliente()
+            ? collect()
+            : Operacion::with(['cliente', 'pagos'])
+                ->whereNotIn('estado', ['Cancelada'])
+                ->orderBy('fecha_solicitud', 'desc')
+                ->get();
 
         return view('cruds.pagos.index', compact(
             'pagos',

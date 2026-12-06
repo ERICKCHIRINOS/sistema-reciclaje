@@ -36,17 +36,31 @@ Route::name('sitios.')->group(function () {
     Route::get('/paquetes/detalle/{paquete}', [LandingController::class, 'detallePaquete'])->name('paquetes.detalle');
 });
 
-// === PANEL INTERNO (CRUDS Y DASHBOARD) ===
+// Proteccion de rutas crud
 Route::prefix('panel')->middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('empleados', EmpleadoController::class);
-    Route::resource('clientes', ClienteController::class);
-    Route::resource('materiales', MaterialController::class)->parameters(['materiales' => 'material']);
-    Route::resource('equipos', EquipoController::class);
-    Route::resource('paquetes', PaqueteController::class);
-    Route::resource('operaciones', OperacionController::class)->parameters(['operaciones' => 'operacion']);
-    Route::resource('pagos', PagoController::class);
+
+
+    Route::middleware('role:administrador')->group(function () {
+        Route::resource('empleados', EmpleadoController::class);
+    });
+
+    Route::middleware('role:administrador,empleado')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        Route::resource('clientes', ClienteController::class);
+        Route::resource('materiales', MaterialController::class)->parameters(['materiales' => 'material']);
+        Route::resource('equipos', EquipoController::class);
+        Route::resource('paquetes', PaqueteController::class);
+
+        Route::resource('pagos', PagoController::class)->except(['index']);
+    });
+
+    Route::middleware('role:administrador,empleado,cliente')->group(function () {
+        Route::resource('operaciones', OperacionController::class)->parameters(['operaciones' => 'operacion']);
+
+        Route::get('pagos', [PagoController::class, 'index'])->name('pagos.index');
+    });
 });
 
 Route::middleware('auth')->group(function () {
