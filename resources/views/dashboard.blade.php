@@ -1,15 +1,9 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="h4 fw-semibold mb-0">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="container py-4">
-        <div class="card shadow-sm border-0">
-            <div class="card-body">
-                {{ __("You're logged in!") }}
-            </div>
-        </div>
-    </div>
-</x-app-layout>
+@section('titulo', 'Dashboard - CicloDEC')
+
+@section('contenido')
+    @include('dashboard.kpis')
+    @include('dashboard.graficos')
+    @include('dashboard.tablas')
+@endsection
