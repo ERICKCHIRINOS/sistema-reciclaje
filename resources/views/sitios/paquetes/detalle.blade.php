@@ -78,10 +78,9 @@
                             </p>
 
                             <div class="d-grid gap-2">
-                                <button type="button" class="btn btn-success btn-lg rounded-pill fw-semibold"
-                                    data-bs-toggle="modal" data-bs-target="#modalSolicitudCicloDEC">
-                                    Solicitar este paquete
-                                </button>
+                                 <a href="{{ route('dashboard') }}" class="btn btn-success btn-lg rounded-pill px-4 fw-semibold">
+                                     Solicitar este paquete
+                                </a>
                                 <a href="{{ route('sitios.paquetes.index') }}"
                                     class="btn btn-outline-secondary rounded-pill">
                                     Volver al catálogo de paquetes

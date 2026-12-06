@@ -1,6 +1,6 @@
-<x-guest-layout>
+<<x-guest-layout>
     <div class="mb-3 text-muted small">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+        ¿Olvidaste tu contraseña? No te preocupes. Solo indícanos tu correo electrónico y te enviaremos un enlace para restablecerla y elegir una nueva.
     </div>
 
     <!-- Session Status -->
@@ -15,12 +15,13 @@
 
         <!-- Email Address -->
         <div class="mb-3">
-            <label for="email" class="form-label">{{ __('Email') }}</label>
+            <label for="email" class="form-label fw-semibold small">Correo electrónico</label>
             <input id="email"
                    type="email"
                    name="email"
                    value="{{ old('email') }}"
                    class="form-control @error('email') is-invalid @enderror"
+                   placeholder="nombre@ejemplo.com"
                    required
                    autofocus>
             @error('email')
@@ -28,9 +29,9 @@
             @enderror
         </div>
 
-        <div class="d-flex justify-content-end mt-4">
-            <button type="submit" class="btn btn-success">
-                {{ __('Email Password Reset Link') }}
+        <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-success rounded-pill py-2 fw-semibold">
+                Enviar enlace de restablecimiento
             </button>
         </div>
     </form>
