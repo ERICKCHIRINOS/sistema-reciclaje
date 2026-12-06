@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'CicloDEC') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -17,8 +17,13 @@
     <body>
         <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center py-4 px-3">
             <div class="mb-3">
-                <a href="/" class="text-decoration-none text-primary">
-                    <x-application-logo style="width: 64px; height: 64px;" />
+                <a href="{{ url('/') }}" class="text-decoration-none text-success fw-bold fs-4 d-inline-flex align-items-center gap-2">
+                    <img src="{{ asset('LOGO CICLODEC/circulito_Transparent.png') }}"
+                         alt="Logo de CicloDEC"
+                         height="40"
+                         style="width: auto;"
+                         class="rounded-1 d-inline-block">
+                    <span>CicloDEC</span>
                 </a>
             </div>
 

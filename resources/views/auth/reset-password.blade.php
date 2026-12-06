@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="text-center mb-4">
+        <h1 class="h4 fw-bold mb-1">Restablecer contraseña</h1>
+        <p class="text-secondary small mb-0">Ingresa tu correo y define tu nueva contraseña</p>
+    </div>
+
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 
@@ -7,12 +12,13 @@
 
         <!-- Email Address -->
         <div class="mb-3">
-            <label for="email" class="form-label">{{ __('Email') }}</label>
+            <label for="email" class="form-label fw-semibold small">Correo electrónico</label>
             <input id="email"
                    type="email"
                    name="email"
                    value="{{ old('email', $request->email) }}"
                    class="form-control @error('email') is-invalid @enderror"
+                   placeholder="nombre@ejemplo.com"
                    required
                    autofocus
                    autocomplete="username">
@@ -23,11 +29,12 @@
 
         <!-- Password -->
         <div class="mb-3">
-            <label for="password" class="form-label">{{ __('Password') }}</label>
+            <label for="password" class="form-label fw-semibold small">Nueva contraseña</label>
             <input id="password"
                    type="password"
                    name="password"
                    class="form-control @error('password') is-invalid @enderror"
+                   placeholder="Ingrese su nueva contraseña"
                    required
                    autocomplete="new-password">
             @error('password')
@@ -36,12 +43,13 @@
         </div>
 
         <!-- Confirm Password -->
-        <div class="mb-3">
-            <label for="password_confirmation" class="form-label">{{ __('Confirm Password') }}</label>
+        <div class="mb-4">
+            <label for="password_confirmation" class="form-label fw-semibold small">Confirmar contraseña</label>
             <input id="password_confirmation"
                    type="password"
                    name="password_confirmation"
                    class="form-control @error('password_confirmation') is-invalid @enderror"
+                   placeholder="Ingrese nuevamente su nueva contraseña"
                    required
                    autocomplete="new-password">
             @error('password_confirmation')
@@ -49,9 +57,9 @@
             @enderror
         </div>
 
-        <div class="d-flex justify-content-end mt-4">
-            <button type="submit" class="btn btn-success">
-                {{ __('Reset Password') }}
+        <div class="d-grid">
+            <button type="submit" class="btn btn-success rounded-pill py-2 fw-semibold">
+                Restablecer contraseña
             </button>
         </div>
     </form>
