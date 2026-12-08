@@ -100,6 +100,11 @@ class OperacionController extends Controller
             'estado.required' => 'Debe seleccionar el estado de la operación.',
             'materiales.*.material_id.exists' => 'Uno de los materiales seleccionados no existe.',
             'materiales.*.cantidad_kg.min' => 'La cantidad en kilogramos debe ser mayor a 0.',
+                        'ubicacion.min' => 'La ubicacion debe tener al menos 5 caracteres.',
+            'ubicacion.max' => 'La ubicacion no puede exceder los 500 caracteres.',
+            'descripcion.min' => 'La descripción debe tener al menos 5 caracteres.',
+            'descripcion.max' => 'La descripción no puede exceder los 1000 caracteres.',
+            'observaciones.max' => 'Las observaciones no pueden exceder los 1000'
         ]);
 
         if (!$es_cliente && empty($validated['paquete_id']) && empty($validated['materiales'])) {
@@ -109,8 +114,27 @@ class OperacionController extends Controller
         }
 
         DB::transaction(function () use ($validated, $user, $es_cliente) {
-            $cliente_id = $es_cliente ? $user->cliente->id : $validated['cliente_id'];
-            $empleado_id = $user->esEmpleado() ? optional($user->empleado)->id : null;
+                    if ($es_cliente) {
+                $cliente = $user->cliente;
+
+                //Si el usuario no tiene perfil en clientes, lo creamos automáticamente
+                if (!$cliente) {
+                    $cliente = Cliente::create([
+                        'user_id' => $user->id,
+                        'nombre' => $user->name,
+                        'tipo_cliente' => 'Persona',
+                        'telefono' => 'Pendiente',
+                        'correo_electronico' => $user->email,
+                        'direccion' => $validated['ubicacion'],
+                        'estado' => true,
+                    ]);
+                }
+
+                $cliente_id = $cliente->id;
+            } else {
+                $cliente_id = $validated['cliente_id'];
+            }
+        $empleado_id = $user->esEmpleado() ? optional($user->empleado)->id : null;
 
             $ultimo_id = (Operacion::withTrashed()->max('id') ?? 0) + 1;
             $numero_operacion = 'OP-' . now()->format('Y') . '-' . str_pad($ultimo_id, 4, '0', STR_PAD_LEFT);
