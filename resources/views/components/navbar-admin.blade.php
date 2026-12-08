@@ -2,13 +2,9 @@
     <div class="container">
         <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="{{ route('dashboard') }}">
             <i class="bi bi-recycle text-success fs-4"></i>
-            <span>
-                <img src="{{ asset('logohorizontal.png') }}"
-                     alt="Logo de CicloDEC"
-                     height="40"
-                     style="width: auto;"
-                     class="rounded-1 d-inline-block">
-            </span>
+            <img src="{{ asset('LOGO CICLODEC/circulito_Transparent.png') }}" alt="Logo de CicloDEC" height="40"
+                style="width: auto;" class="rounded-1 d-inline-block">
+            <span>CicloDEC</span>
         </a>
 
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuEmpleado" aria-controls="menuEmpleado" aria-expanded="false" aria-label="Abrir menú">
