@@ -1,11 +1,11 @@
 <section>
     <header class="mb-3">
         <h2 class="h5 fw-medium text-dark">
-            {{ __('Update Password') }}
+            {{ __('Actualizar contraseña') }}
         </h2>
 
         <p class="small text-muted mb-0">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
+            {{ __('Asegúrate de que tu cuenta use una contraseña larga y aleatoria para mantenerse segura.') }}
         </p>
     </header>
 
@@ -14,7 +14,7 @@
         @method('put')
 
         <div class="mb-3">
-            <label for="update_password_current_password" class="form-label">{{ __('Current Password') }}</label>
+            <label for="update_password_current_password" class="form-label">{{ __('Contraseña actual') }}</label>
             <input id="update_password_current_password"
                    name="current_password"
                    type="password"
@@ -28,7 +28,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="update_password_password" class="form-label">{{ __('New Password') }}</label>
+            <label for="update_password_password" class="form-label">{{ __('Nueva contraseña') }}</label>
             <input id="update_password_password"
                    name="password"
                    type="password"
@@ -42,7 +42,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="update_password_password_confirmation" class="form-label">{{ __('Confirm Password') }}</label>
+            <label for="update_password_password_confirmation" class="form-label">{{ __('Confirmar contraseña') }}</label>
             <input id="update_password_password_confirmation"
                    name="password_confirmation"
                    type="password"
@@ -57,12 +57,12 @@
 
         <div class="d-flex align-items-center gap-3 mt-4">
             <button type="submit" class="btn btn-success">
-                {{ __('Save') }}
+                {{ __('Guardar') }}
             </button>
 
             @if (session('status') === 'password-updated')
                 <span id="password-updated-status" class="small text-success fw-medium">
-                    {{ __('Saved.') }}
+                    {{ __('Guardado.') }}
                 </span>
                 <script>
                     setTimeout(() => {

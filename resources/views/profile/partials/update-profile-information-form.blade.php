@@ -1,11 +1,11 @@
 <section>
     <header class="mb-3">
         <h2 class="h5 fw-medium text-dark">
-            {{ __('Profile Information') }}
+            {{ __('Información del perfil') }}
         </h2>
 
         <p class="small text-muted mb-0">
-            {{ __("Update your account's profile information and email address.") }}
+            {{ __('Actualiza la información del perfil y la dirección de correo electrónico de tu cuenta.') }}
         </p>
     </header>
 
@@ -18,7 +18,7 @@
         @method('patch')
 
         <div class="mb-3">
-            <label for="name" class="form-label">{{ __('Name') }}</label>
+            <label for="name" class="form-label">{{ __('Nombre') }}</label>
             <input id="name"
                    name="name"
                    type="text"
@@ -33,7 +33,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="email" class="form-label">{{ __('Email') }}</label>
+            <label for="email" class="form-label">{{ __('Correo electrónico') }}</label>
             <input id="email"
                    name="email"
                    type="email"
@@ -48,18 +48,18 @@
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
                 <div class="mt-2">
                     <p class="small text-dark mb-1">
-                        {{ __('Your email address is unverified.') }}
+                        {{ __('Tu dirección de correo electrónico no está verificada.') }}
 
                         <button type="submit"
                                 form="send-verification"
                                 class="btn btn-link btn-sm p-0 align-baseline text-decoration-underline">
-                            {{ __('Click here to re-send the verification email.') }}
+                            {{ __('Haz clic aquí para reenviar el correo de verificación.') }}
                         </button>
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
                         <div class="alert alert-success small py-2 mb-0 mt-2" role="alert">
-                            {{ __('A new verification link has been sent to your email address.') }}
+                            {{ __('Se ha enviado un nuevo enlace de verificación a tu dirección de correo electrónico.') }}
                         </div>
                     @endif
                 </div>
@@ -68,12 +68,12 @@
 
         <div class="d-flex align-items-center gap-3 mt-4">
             <button type="submit" class="btn btn-success">
-                {{ __('Save') }}
+                {{ __('Guardar') }}
             </button>
 
             @if (session('status') === 'profile-updated')
                 <span id="profile-updated-status" class="small text-success fw-medium">
-                    {{ __('Saved.') }}
+                    {{ __('Guardado.') }}
                 </span>
                 <script>
                     setTimeout(() => {
