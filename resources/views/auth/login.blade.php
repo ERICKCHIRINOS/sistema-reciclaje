@@ -33,9 +33,9 @@
             <div class="d-flex justify-content-between align-items-center mb-1">
                 <label for="password" class="form-label fw-semibold small mb-0">Contraseña</label>
                 @if (Route::has('password.request'))
-                    <a class="small text-success text-decoration-none" href="{{ route('password.request') }}">
+                    {{-- <a class="small text-success text-decoration-none" href="{{ route('password.request') }}">
                         ¿Olvidaste tu contraseña?
-                    </a>
+                    </a> --}}
                 @endif
             </div>
             <input id="password"
