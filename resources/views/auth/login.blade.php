@@ -15,15 +15,9 @@
 
         <div class="mb-3">
             <label for="email" class="form-label fw-semibold small">Correo electrónico</label>
-            <input id="email"
-                   type="email"
-                   name="email"
-                   value="{{ old('email') }}"
-                   class="form-control @error('email') is-invalid @enderror"
-                   placeholder="nombre@ejemplo.com"
-                   required
-                   autofocus
-                   autocomplete="username">
+            <input id="email" type="email" name="email" value="{{ old('email') }}"
+                class="form-control @error('email') is-invalid @enderror" placeholder="nombre@ejemplo.com" required
+                autofocus autocomplete="username">
             @error('email')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
@@ -38,23 +32,16 @@
                     </a> --}}
                 @endif
             </div>
-            <input id="password"
-                   type="password"
-                   name="password"
-                   class="form-control @error('password') is-invalid @enderror"
-                   placeholder="Ingrese su contraseña"
-                   required
-                   autocomplete="current-password">
+            <input id="password" type="password" name="password"
+                class="form-control @error('password') is-invalid @enderror" placeholder="Ingrese su contraseña"
+                required autocomplete="current-password">
             @error('password')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>
 
         <div class="mb-4 form-check">
-            <input id="remember_me"
-                   type="checkbox"
-                   name="remember"
-                   class="form-check-input">
+            <input id="remember_me" type="checkbox" name="remember" class="form-check-input">
             <label for="remember_me" class="form-check-label small text-secondary">
                 Recordarme en este dispositivo
             </label>
